@@ -1,0 +1,62 @@
+/* Cele 7 coloane stau una lângă alta, cu flexbox */
+.chart {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+/* Fiecare coloană: valoarea sus, „șina” cu bara la mijloc, ziua jos */
+.chart__column {
+  flex: 1;                  /* toate coloanele au aceeași lățime */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Șina = fundalul gri, înalt de 160px. Bara crește în ea de jos în sus. */
+.chart__track {
+  position: relative;
+  width: 100%;
+  max-width: 48px;
+  height: 160px;
+  border-radius: 8px;
+  background: var(--track-bg);
+  overflow: hidden;
+}
+
+.chart__bar {
+  position: absolute;
+  bottom: 0;                /* lipită de jos */
+  width: 100%;
+  background: var(--good);
+  transition: height 0.4s ease;   /* crește lin când apar datele */
+}
+
+.chart__bar--bad {
+  background: var(--bad);
+}
+
+.chart__value {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.chart__label {
+  font-weight: 600;
+}
+
+/* Ziua 9: pe telefon, coloanele mai apropiate și mai scunde */
+@media (max-width: 480px) {
+  .chart {
+    gap: 6px;
+  }
+
+  .chart__track {
+    height: 120px;
+  }
+
+  .chart__value {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,28 @@
+/* Numele claselor după modelul BEM: bloc__element, bloc--varianta */
+.stat-card {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--neutral);   /* dunga colorată din stânga */
+}
+
+.stat-card--good {
+  border-left-color: var(--good);
+}
+
+.stat-card--bad {
+  border-left-color: var(--bad);
+}
+
+.stat-card__title {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.stat-card__value {
+  margin: 6px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+}

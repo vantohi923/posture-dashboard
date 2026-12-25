@@ -1,0 +1,53 @@
+.session-list {
+  list-style: none;     /* fără buline */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Fiecare rând e un buton: id | zi, oră | durată | eticheta „în desfășurare” */
+.session-list__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.session-list__item:hover {
+  background: var(--track-bg);
+}
+
+/* Sesiunea selectată: chenar colorat */
+.session-list__item--selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.session-list__id {
+  min-width: 40px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.session-list__duration {
+  margin-left: auto;    /* împinge durata în dreapta */
+  font-weight: 600;
+}
+
+.session-list__live {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #fff;
+  background: var(--good);
+}

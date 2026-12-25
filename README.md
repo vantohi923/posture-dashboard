@@ -4,7 +4,9 @@ Dashboard web în **React + TypeScript + CSS** pentru [posture-api](https://gith
 
 Arată **cât ai stat drept sau cocoșat** azi și în ultima săptămână, lista sesiunilor de lucru și setarea alertei.
 
-> **Stadiu:** Ziua 0 — proiectul generat cu Vite pornește la `http://localhost:5173`. Urmează Ziua 1 (curățăm pagina demo, facem scheletul).
+> **Stadiu:** Zilele 0–10 ✅ — statistici de azi, grafic pe 7 zile (doar CSS), sesiuni cu detalii la click, formularul de setări, reîmprospătare la 10 s, temă luminoasă/întunecată, adaptat pentru telefon, **17 teste** care trec. Urmează: deploy pe AWS.
+
+Explicația fiecărui fișier, pe înțelesul unui începător: **[COD_EXPLICAT.md](COD_EXPLICAT.md)**.
 
 ---
 
@@ -73,17 +75,20 @@ src/
 ├── index.css             ← culori (variabile), fonturi, layout general
 ├── api.ts                ← TOATE cererile către posture-api (un singur loc)
 ├── types.ts              ← forma datelor de la server (Session, DailyStats...)
+├── setupTests.ts        ← pregătirea testelor
 ├── utils/
-│   └── format.ts         ← 375 → "6 min 15 s", date frumoase
+│   ├── format.ts         ← 375 → "6 min 15 s", date frumoase       (+ format.test.ts)
+│   ├── validation.ts     ← verifică pragul alertei (1–600)          (+ validation.test.ts)
+│   └── theme.ts          ← tema citită / salvată în localStorage
 └── components/
-    ├── Header.tsx        + Header.css
-    ├── StatCard.tsx      + StatCard.css        (un card refolosibil)
-    ├── TodayStats.tsx                          (cele 3 carduri de azi)
+    ├── Header.tsx        + Header.css          (titlu, ora actualizării, butonul de temă)
+    ├── ThemeToggle.tsx
+    ├── StatCard.tsx      + StatCard.css        (un card refolosibil)        (+ test)
+    ├── TodayStats.tsx                          (cele 3 carduri de azi)       (+ test)
     ├── WeeklyChart.tsx   + WeeklyChart.css     (graficul cu bare)
     ├── SessionList.tsx   + SessionList.css
-    ├── SessionDetails.tsx
-    ├── SettingsForm.tsx  + SettingsForm.css
-    └── ThemeToggle.tsx
+    ├── SessionDetails.tsx + SessionDetails.css
+    └── SettingsForm.tsx  + SettingsForm.css                              (+ test)
 ```
 
 ---
@@ -106,16 +111,16 @@ Fiecare zi = o bucată mică, scrisă pas cu pas, testată în browser, apoi com
 | Zi | Ce fac | Ce învăț (concepte React / web) | Stadiu |
 |---|---|---|---|
 | **0** | generez proiectul cu Vite, îl pornesc | `npm install`, `npm run dev`, structura proiectului, hot reload | ✅ |
-| **1** | șterg pagina demo; fac `Header` și `StatCard` cu date scrise de mână | **componente**, **JSX**, **props**, CSS: flexbox și grid | ⬜ |
-| **2** | activez **CORS** în posture-api; `api.ts` + `types.ts`; cardurile iau datele reale | `fetch`, `async/await`, **`useState`**, **`useEffect`**, tipuri TypeScript, CORS | ⬜ |
-| **3** | stările „se încarcă…” și „serverul nu răspunde”; `format.ts` (375 → „6 min 15 s”) | randare condiționată, tratarea erorilor, funcții pure | ⬜ |
-| **4** | graficul pe 7 zile, din `div`-uri și CSS | `Promise.all`, `map` pe liste, `key`, înălțimi calculate în CSS | ⬜ |
-| **5** | lista sesiunilor | liste, formatarea datelor (`Date`), componente mici | ⬜ |
-| **6** | click pe o sesiune → detaliile ei | **state ridicat în părinte** („lifting state up”), evenimente `onClick` | ⬜ |
-| **7** | formularul de setări (citește + salvează) | **input controlat**, `onSubmit`, validare în browser + mesajul de eroare de la server (400) | ⬜ |
-| **8** | reîmprospătare automată la 10 s; tema dark / light salvată în browser | `setInterval` + **curățare în `useEffect`**, `localStorage`, variabile CSS | ⬜ |
-| **9** | arată bine pe telefon; accesibilitate; verificat în Chrome, Firefox, Edge | **media queries**, `label`, contrast, cross-browser | ⬜ |
-| **10** | teste (Vitest + React Testing Library); `npm run build`; README final | teste de componente, build de producție | ⬜ |
+| **1** | șterg pagina demo; fac `Header` și `StatCard` | **componente**, **JSX**, **props**, CSS: flexbox și grid | ✅ |
+| **2** | activez **CORS** în posture-api; `api.ts` + `types.ts`; cardurile iau datele reale | `fetch`, `async/await`, **`useState`**, **`useEffect`**, tipuri TypeScript, CORS | ✅ |
+| **3** | stările „se încarcă…”, „nu există date” și „serverul nu răspunde”; `format.ts` (375 → „6 min 15 s”) | randare condiționată, tratarea erorilor, funcții pure | ✅ |
+| **4** | graficul pe 7 zile, din `div`-uri și CSS | `Promise.all`, `map` pe liste, `key`, înălțimi calculate în CSS | ✅ |
+| **5** | lista sesiunilor (zi, oră, durată, „în desfășurare”) | liste, formatarea datelor (`Date`), componente mici | ✅ |
+| **6** | click pe o sesiune → detaliile ei | **state ridicat în părinte** („lifting state up”), `onClick`, `key` care resetează o componentă, ignorarea răspunsurilor vechi | ✅ |
+| **7** | formularul de setări (citește + salvează cu `PUT`) | **input controlat**, `onSubmit`, validare în browser + mesajul de eroare de la server (400) | ✅ |
+| **8** | reîmprospătare automată la 10 s; tema luminoasă / întunecată salvată în browser | `setInterval` + **cleanup în `useEffect`**, `localStorage`, variabile CSS | ✅ |
+| **9** | arată bine pe telefon; accesibilitate (butoane reale, `label`, contur la Tab, contrast) | **media queries**, `focus-visible`, `aria-*`, `prefers-reduced-motion` | ✅ |
+| **10** | 17 teste (Vitest + React Testing Library); `npm run build` | teste pentru funcții și componente, **mock-uri** pentru server | ✅ |
 | *mai târziu* | deploy pe AWS (S3 + CloudFront) | hosting static, cloud | ⬜ |
 
 ---
@@ -206,7 +211,8 @@ npm run dev        # pornește pe http://localhost:5173
 | `npm install` | descarcă bibliotecile în `node_modules/` | `.\mvnw` descarcă în `~/.m2` |
 | `npm run dev` | server de dezvoltare cu hot reload | `.\mvnw spring-boot:run` |
 | `npm run build` | versiunea finală, optimizată, în `dist/` | `.\mvnw package` → `.jar` |
-| `npm test` *(Ziua 10)* | rulează testele | `.\mvnw test` |
+| `npm test` | rulează cele 17 teste (nu au nevoie de server) | `.\mvnw test` |
+| `npm run lint` | verifică automat codul (Oxlint) | — |
 
 > Un singur server pe port: dacă `npm run dev` spune *„Found another Vite dev process”*, serverul rulează deja în alt terminal (în VS Code apare ca **„node”** în lista de terminale).
 
@@ -221,4 +227,4 @@ npm run dev        # pornește pe http://localhost:5173
 | Vite | 8 | pornește proiectul, hot reload, build |
 | CSS | — | stilul, scris de mână (flexbox, grid, variabile, media queries) |
 | Oxlint | — | verifică automat codul (linter) |
-| *de adăugat:* Vitest + React Testing Library | — | teste (Ziua 10) |
+| Vitest + React Testing Library + jsdom | — | teste (Ziua 10) |

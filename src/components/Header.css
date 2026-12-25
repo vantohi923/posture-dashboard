@@ -1,0 +1,51 @@
+/* Titlul în stânga, ora și butonul de temă în dreapta */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.header__title {
+  margin: 0;
+  font-size: 28px;
+}
+
+.header__subtitle {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__update {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Ziua 9: pe ecran îngust (telefon), titlul și butoanele stau unul sub altul */
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .header__title {
+    font-size: 22px;
+  }
+}

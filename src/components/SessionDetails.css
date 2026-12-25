@@ -1,0 +1,54 @@
+.details__summary {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+}
+
+.details__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;      /* dacă sunt multe perioade, apare bara de derulare */
+  overflow-y: auto;
+}
+
+/* Fiecare rând: ora | eticheta posturii | durata */
+.details__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.details__row:last-child {
+  border-bottom: none;
+}
+
+.details__time {
+  min-width: 48px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;   /* cifrele au aceeași lățime, se aliniază frumos */
+}
+
+.details__duration {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* Eticheta colorată a posturii */
+.posture-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.posture-badge--drept {
+  background: var(--good);
+}
+
+.posture-badge--cocosat,
+.posture-badge--aplecat {
+  background: var(--bad);
+}

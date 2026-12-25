@@ -1,0 +1,47 @@
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings__label {
+  font-weight: 600;
+}
+
+/* Câmpul și butonul pe același rând */
+.settings__row {
+  display: flex;
+  gap: 10px;
+}
+
+.settings__input {
+  width: 110px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.settings__button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings__button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.settings__hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
