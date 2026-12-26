@@ -36,13 +36,21 @@ export function getSettings(): Promise<Settings> {
 }
 
 // Ziua 7: prima cerere care TRIMITE date: PUT cu un corp JSON
-export async function updateSettings(alertAfterSeconds: number): Promise<Settings> {
+// Ziua 22: serverul cere cheia API la orice scriere. Cheia NU stă în cod (tot JS-ul din browser
+// poate fi citit de oricine), ci o scrie utilizatorul în formular.
+export async function updateSettings(alertAfterSeconds: number, apiKey: string): Promise<Settings> {
   const response = await fetch(API_URL + "/api/settings", {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },     // îi spun serverului că trimit JSON
+    headers: {
+      "Content-Type": "application/json",     // îi spun serverului că trimit JSON
+      "X-API-Key": apiKey,                    // cheia, verificată de ApiKeyFilter din Java
+    },
     body: JSON.stringify({ alertAfterSeconds }),           // obiect -> text JSON: {"alertAfterSeconds":5}
   });
 
+  if (response.status === 401) {
+    throw new Error("Cheia API e greșită sau lipsește.");
+  }
   if (!response.ok) {
     // La 400, posture-api trimite { "error": "mesaj" } (vezi GlobalExceptionHandler din Java).
     // Dacă răspunsul nu e JSON, .catch(() => null) evită o a doua eroare.

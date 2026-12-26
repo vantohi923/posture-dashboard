@@ -12,6 +12,7 @@ describe("SettingsForm", () => {
     vi.mocked(getSettings).mockReset();
     vi.mocked(updateSettings).mockReset();
     vi.mocked(getSettings).mockResolvedValue({ id: 1, alertAfterSeconds: 3 });
+    localStorage.clear();   // Ziua 22: fiecare test pornește fără cheie salvată
   });
 
   it("pune în câmp valoarea citită de pe server", async () => {
@@ -43,10 +44,31 @@ describe("SettingsForm", () => {
 
     await user.clear(input);
     await user.type(input, "5");
+    await user.type(screen.getByLabelText(/Cheie API/), "cheia-mea");
     await user.click(screen.getByRole("button", { name: "Salvează" }));
 
-    expect(updateSettings).toHaveBeenCalledWith(5);
+    expect(updateSettings).toHaveBeenCalledWith(5, "cheia-mea");
     expect(await screen.findByText(/Salvat/)).toBeInTheDocument();
+    // cheia bună rămâne în browser pentru data viitoare
+    expect(localStorage.getItem("posture-api-key")).toBe("cheia-mea");
+  });
+
+  it("nu trimite la server fără cheie API", async () => {
+    const user = userEvent.setup();
+    render(<SettingsForm />);
+    await screen.findByDisplayValue("3");
+
+    await user.click(screen.getByRole("button", { name: "Salvează" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("cheia API");
+    expect(updateSettings).not.toHaveBeenCalled();
+  });
+
+  it("completează cheia salvată anterior în browser", async () => {
+    localStorage.setItem("posture-api-key", "cheie-salvata");
+    render(<SettingsForm />);
+
+    expect(screen.getByLabelText(/Cheie API/)).toHaveValue("cheie-salvata");
   });
 
   it("arată mesajul de eroare trimis de server", async () => {
@@ -57,6 +79,7 @@ describe("SettingsForm", () => {
 
     await user.clear(input);
     await user.type(input, "10");
+    await user.type(screen.getByLabelText(/Cheie API/), "cheia-mea");
     await user.click(screen.getByRole("button", { name: "Salvează" }));
 
     expect(await screen.findByText(/cel mult 600/)).toBeInTheDocument();

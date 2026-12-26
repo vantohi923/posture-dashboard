@@ -463,3 +463,35 @@ Același tip de pipeline există și în [posture-api](https://github.com/vantoh
 | Ce verifică CI-ul tău pe frontend? | lint, 17 teste, verificarea tipurilor TypeScript și build-ul; la final salvez `dist/` ca artefact |
 | De ce build-ul în CI, dacă am teste? | testele nu verifică toate tipurile; `tsc -b` din build prinde erorile de TypeScript din tot proiectul |
 | Ce e un artefact? | un fișier produs de pipeline și păstrat (aici: site-ul construit); la deploy (Ziua 12), exact `dist/` ajunge în S3 |
+
+---
+
+## 9. Cheia API în formularul de setări (Ziua 12)
+
+**De ce:** din Ziua 22 a [posture-api](https://github.com/vantohi923/posture-api), serverul cere headerul `X-API-Key` la tot ce modifică date. Dashboard-ul doar citește, **cu o excepție**: `PUT /api/settings`.
+
+**De ce nu pun cheia direct în cod (sau în `.env` cu `VITE_...`)?** Tot ce ajunge în JavaScript-ul din `dist/` poate fi citit de oricine deschide pagina (F12 → Sources). O cheie scrisă acolo **nu mai e secretă**. Variabilele `VITE_...` sunt și ele copiate în codul final, deci nu sunt pentru secrete. Soluția simplă: cheia o scrie **utilizatorul**, în formular.
+
+**Ce s-a schimbat:**
+
+| Fișier | Schimbare |
+|---|---|
+| `api.ts` | `updateSettings(alertAfterSeconds, apiKey)` trimite `"X-API-Key": apiKey` în `headers`; la `401` aruncă eroarea „Cheia API e greșită sau lipsește.” |
+| `SettingsForm.tsx` | câmp nou `type="password"` (cheia apare ca puncte, nu se vede într-o captură sau un video) cu `<label>` legat prin `htmlFor`; fără cheie nu trimit nimic; după o salvare **reușită** cheia rămâne în `localStorage` |
+| `SettingsForm.css` | câmpul cheii e mai lat, dar `max-width: 100%` pe telefon |
+| `SettingsForm.test.tsx` | 2 teste noi: „nu trimite fără cheie” și „completează cheia salvată”; testul de salvare verifică `updateSettings(5, "cheia-mea")` și `localStorage` |
+
+**Inițializare leneșă:** `useState(() => localStorage.getItem(...) ?? "")`. Când dai `useState` o **funcție**, React o apelează o singură dată, la prima afișare. Cu `useState(localStorage.getItem(...))`, citirea ar rula la fiecare randare, degeaba.
+
+**De ce salvez cheia doar după un răspuns reușit:** ca să nu rămână în browser o cheie greșită.
+
+**Limită (spusă sincer):** `localStorage` poate fi citit de orice JavaScript din pagină. Dacă site-ul ar avea o vulnerabilitate XSS, cheia ar putea fi furată. Pentru utilizatori reali: login + JWT, cu token care expiră (Spring Security pe server).
+
+### Întrebări de interviu
+
+| Întrebare | Răspuns scurt |
+|---|---|
+| Unde ții un secret într-o aplicație React? | **nicăieri în cod**: tot ce e în bundle e public. Secretele stau pe server; în browser doar ce introduce utilizatorul (sau un token de sesiune primit după login) |
+| Sunt sigure variabilele `VITE_...`? | nu, sunt copiate în JavaScript-ul final; sunt pentru configurări publice (ex. adresa API-ului) |
+| Ce face `type="password"`? | ascunde textul pe ecran; **nu** criptează nimic. Cheia e protejată pe drum doar de HTTPS |
+| De ce `useState(() => ...)`? | inițializare leneșă: funcția rulează doar la prima afișare |

@@ -6,7 +6,7 @@ Dashboard web în **React + TypeScript + CSS** pentru [posture-api](https://gith
 
 Arată **cât ai stat drept sau cocoșat** azi și în ultima săptămână, lista sesiunilor de lucru și setarea alertei.
 
-> **Stadiu:** Zilele 0–11 ✅ — statistici de azi, grafic pe 7 zile (doar CSS), sesiuni cu detalii la click, formularul de setări, reîmprospătare la 10 s, temă luminoasă/întunecată, adaptat pentru telefon, **17 teste** care trec, **CI cu GitHub Actions** (lint + teste + build la fiecare push). Urmează: deploy pe AWS.
+> **Stadiu:** Zilele 0–12 ✅ — statistici de azi, grafic pe 7 zile (doar CSS), sesiuni cu detalii la click, formularul de setări, reîmprospătare la 10 s, temă luminoasă/întunecată, adaptat pentru telefon, **19 teste** care trec, **CI cu GitHub Actions** (lint + teste + build la fiecare push), salvarea setărilor cere **cheia API** a serverului. Urmează: deploy pe AWS.
 
 Explicația fiecărui fișier, pe înțelesul unui începător: **[COD_EXPLICAT.md](COD_EXPLICAT.md)**.
 
@@ -102,7 +102,7 @@ src/
 | `GET /api/stats/daily?date=2027-01-10` | cardurile de azi + fiecare bară din graficul săptămânal |
 | `GET /api/sessions` | lista sesiunilor |
 | `GET /api/sessions/{id}/events` | detaliile unei sesiuni |
-| `GET /api/settings`, `PUT /api/settings` | formularul de setări |
+| `GET /api/settings`, `PUT /api/settings` | formularul de setări; `PUT` cere headerul `X-API-Key` (Ziua 12) |
 
 ---
 
@@ -124,7 +124,8 @@ Fiecare zi = o bucată mică, scrisă pas cu pas, testată în browser, apoi com
 | **9** | arată bine pe telefon; accesibilitate (butoane reale, `label`, contur la Tab, contrast) | **media queries**, `focus-visible`, `aria-*`, `prefers-reduced-motion` | ✅ |
 | **10** | 17 teste (Vitest + React Testing Library); `npm run build` | teste pentru funcții și componente, **mock-uri** pentru server | ✅ |
 | **11** | **CI** cu GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)): `npm ci`, lint, teste, build; folderul `dist/` salvat ca artefact; insigna „CI passing” | ce e CI, YAML, `npm ci` vs `npm install`, cache npm | ✅ |
-| *urmează* | **12**: deploy pe AWS (S3 + CloudFront), automat din GitHub Actions | hosting static, CDN, cloud | ⬜ |
+| **12** | câmpul **Cheie API** în formularul de setări (`type="password"`, păstrată în `localStorage` după o salvare reușită); mesaj clar la `401`; 2 teste noi (19) | headere proprii în `fetch`, de ce un secret nu poate sta în codul React, `localStorage`, inițializare leneșă în `useState(() => ...)` | ✅ |
+| *urmează* | **13**: deploy pe AWS (S3 + CloudFront), automat din GitHub Actions | hosting static, CDN, cloud | ⬜ |
 
 ---
 
@@ -214,7 +215,7 @@ npm run dev        # pornește pe http://localhost:5173
 | `npm install` | descarcă bibliotecile în `node_modules/` | `.\mvnw` descarcă în `~/.m2` |
 | `npm run dev` | server de dezvoltare cu hot reload | `.\mvnw spring-boot:run` |
 | `npm run build` | versiunea finală, optimizată, în `dist/` | `.\mvnw package` → `.jar` |
-| `npm test` | rulează cele 17 teste (nu au nevoie de server) | `.\mvnw test` |
+| `npm test` | rulează cele 19 teste (nu au nevoie de server) | `.\mvnw test` |
 | `npm run lint` | verifică automat codul (Oxlint) | — |
 
 > Un singur server pe port: dacă `npm run dev` spune *„Found another Vite dev process”*, serverul rulează deja în alt terminal (în VS Code apare ca **„node”** în lista de terminale).

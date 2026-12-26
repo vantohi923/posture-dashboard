@@ -24,6 +24,12 @@
   font: inherit;
 }
 
+/* Ziua 22: câmpul pentru cheie e mai lat, dar nu iese din ecran pe telefon */
+.settings__input--key {
+  width: 280px;
+  max-width: 100%;
+}
+
 .settings__button {
   padding: 8px 18px;
   border: none;
