@@ -1,0 +1,60 @@
+# Ziua 11: CI (Continuous Integration) cu GitHub Actions.
+# La fiecare push sau pull request, GitHub pornește o mașină Linux (Ubuntu) curată și verifică
+# automat proiectul: lint, teste, build. Dacă ceva pică, commit-ul primește un X roșu.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:        # buton „Run workflow” în tab-ul Actions
+
+# Pipeline-ul are voie doar să citească codul
+permissions:
+  contents: read
+
+# Dacă dau două push-uri repede, rularea veche se oprește
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificare:
+    name: Lint, teste, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descarc codul
+        uses: actions/checkout@v5
+
+      - name: Instalez Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm                  # pachetele npm rămân în cache între rulări
+
+      # npm ci (nu npm install): instalează EXACT versiunile din package-lock.json
+      # și pică dacă package.json și package-lock.json nu se potrivesc
+      - name: Instalez dependențele
+        run: npm ci
+
+      - name: Lint (oxlint)
+        run: npm run lint
+
+      - name: Teste (Vitest)
+        run: npm test
+
+      # build = tsc (verifică tipurile TypeScript) + vite build (fișierele finale în dist/)
+      - name: Build
+        run: npm run build
+
+      # Păstrez site-ul construit 7 zile: îl pot descărca din pagina rulării.
+      # Ziua 12 (AWS): exact acest folder dist/ ajunge în S3.
+      - name: Salvez build-ul
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
