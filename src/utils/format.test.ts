@@ -10,7 +10,7 @@ describe("formatDuration", () => {
   });
 
   it("afișează minute și secunde", () => {
-    expect(formatDuration(375)).toBe("6 min 16 s");
+    expect(formatDuration(375)).toBe("6 min 15 s");
     expect(formatDuration(120)).toBe("2 min");
   });
 
