@@ -431,3 +431,35 @@ Testul formularului a prins o problemă reală: cu `min={1}` pe câmp, **browser
 | Ce înseamnă accesibilitate la tine? | butoane reale, etichete legate de câmpuri, contur la Tab, contrast, `aria-*` |
 | De ce mock-uri în teste? | testele nu depind de server: rapide, stabile, pot simula și erori |
 | `getByText` vs `findByText`? | `get` caută acum; `find` așteaptă să apară (pentru date încărcate asincron) |
+
+---
+
+## 8. CI cu GitHub Actions (Ziua 11)
+
+**CI (Continuous Integration)** = la fiecare `git push`, GitHub pornește o mașină Linux curată și verifică automat proiectul. Fișierul: [.github/workflows/ci.yml](.github/workflows/ci.yml).
+
+Pașii, în ordine (dacă unul pică, restul nu mai rulează și commit-ul primește ❌):
+
+| Pas | Comanda | Ce prinde |
+|---|---|---|
+| 1. descarc codul | `actions/checkout@v5` | — |
+| 2. instalez Node 24 | `actions/setup-node@v5` (+ cache npm) | — |
+| 3. dependențele | `npm ci` | `package.json` și `package-lock.json` care nu se potrivesc |
+| 4. lint | `npm run lint` | cod suspect (variabile nefolosite, greșeli comune) |
+| 5. teste | `npm test` | o componentă sau o funcție stricată (cele 17 teste) |
+| 6. build | `npm run build` | **erori de tipuri TypeScript** (`tsc -b`) și erori de build |
+| 7. salvez `dist/` | `actions/upload-artifact@v4` | — (site-ul gata construit, descărcabil 7 zile) |
+
+**`npm ci` vs `npm install`:** `npm install` poate actualiza `package-lock.json`; `npm ci` șterge `node_modules`, instalează **exact** ce scrie în lock și pică dacă ceva nu se potrivește. În CI vreau rezultate identice la fiecare rulare, deci `npm ci`.
+
+**De ce nu are nevoie de posture-api pornit:** testele folosesc **mock-uri** pentru `fetch` (Ziua 10), deci nu fac cereri reale.
+
+Același tip de pipeline există și în [posture-api](https://github.com/vantohi923/posture-api) (teste Java, ShellCheck, imagine Docker); explicația completă a cuvintelor din YAML e acolo, în `COD_EXPLICAT.md`, secțiunea 10.
+
+### Întrebări de interviu
+
+| Întrebare | Răspuns scurt |
+|---|---|
+| Ce verifică CI-ul tău pe frontend? | lint, 17 teste, verificarea tipurilor TypeScript și build-ul; la final salvez `dist/` ca artefact |
+| De ce build-ul în CI, dacă am teste? | testele nu verifică toate tipurile; `tsc -b` din build prinde erorile de TypeScript din tot proiectul |
+| Ce e un artefact? | un fișier produs de pipeline și păstrat (aici: site-ul construit); la deploy (Ziua 12), exact `dist/` ajunge în S3 |

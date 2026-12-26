@@ -1,10 +1,12 @@
 # posture-dashboard
 
+[![CI](https://github.com/vantohi923/posture-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/vantohi923/posture-dashboard/actions/workflows/ci.yml)
+
 Dashboard web în **React + TypeScript + CSS** pentru [posture-api](https://github.com/vantohi923/posture-api) (backend Java / Spring Boot), care primește datele de la [posture-monitor-ml](https://github.com/vantohi923/posture-monitor-ml) (camera + modelul ML, în Python).
 
 Arată **cât ai stat drept sau cocoșat** azi și în ultima săptămână, lista sesiunilor de lucru și setarea alertei.
 
-> **Stadiu:** Zilele 0–10 ✅ — statistici de azi, grafic pe 7 zile (doar CSS), sesiuni cu detalii la click, formularul de setări, reîmprospătare la 10 s, temă luminoasă/întunecată, adaptat pentru telefon, **17 teste** care trec. Urmează: deploy pe AWS.
+> **Stadiu:** Zilele 0–11 ✅ — statistici de azi, grafic pe 7 zile (doar CSS), sesiuni cu detalii la click, formularul de setări, reîmprospătare la 10 s, temă luminoasă/întunecată, adaptat pentru telefon, **17 teste** care trec, **CI cu GitHub Actions** (lint + teste + build la fiecare push). Urmează: deploy pe AWS.
 
 Explicația fiecărui fișier, pe înțelesul unui începător: **[COD_EXPLICAT.md](COD_EXPLICAT.md)**.
 
@@ -121,7 +123,8 @@ Fiecare zi = o bucată mică, scrisă pas cu pas, testată în browser, apoi com
 | **8** | reîmprospătare automată la 10 s; tema luminoasă / întunecată salvată în browser | `setInterval` + **cleanup în `useEffect`**, `localStorage`, variabile CSS | ✅ |
 | **9** | arată bine pe telefon; accesibilitate (butoane reale, `label`, contur la Tab, contrast) | **media queries**, `focus-visible`, `aria-*`, `prefers-reduced-motion` | ✅ |
 | **10** | 17 teste (Vitest + React Testing Library); `npm run build` | teste pentru funcții și componente, **mock-uri** pentru server | ✅ |
-| *mai târziu* | deploy pe AWS (S3 + CloudFront) | hosting static, cloud | ⬜ |
+| **11** | **CI** cu GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)): `npm ci`, lint, teste, build; folderul `dist/` salvat ca artefact; insigna „CI passing” | ce e CI, YAML, `npm ci` vs `npm install`, cache npm | ✅ |
+| *urmează* | **12**: deploy pe AWS (S3 + CloudFront), automat din GitHub Actions | hosting static, CDN, cloud | ⬜ |
 
 ---
 
@@ -228,3 +231,4 @@ npm run dev        # pornește pe http://localhost:5173
 | CSS | — | stilul, scris de mână (flexbox, grid, variabile, media queries) |
 | Oxlint | — | verifică automat codul (linter) |
 | Vitest + React Testing Library + jsdom | — | teste (Ziua 10) |
+| GitHub Actions | — | CI: lint, teste, build la fiecare push (Ziua 11) |
