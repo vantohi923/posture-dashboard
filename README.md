@@ -6,7 +6,9 @@ Dashboard web în **React + TypeScript + CSS** pentru [posture-api](https://gith
 
 Arată **cât ai stat drept sau cocoșat** azi și în ultima săptămână, lista sesiunilor de lucru și setarea alertei.
 
-> **Stadiu:** Zilele 0–12 ✅ — statistici de azi, grafic pe 7 zile (doar CSS), sesiuni cu detalii la click, formularul de setări, reîmprospătare la 10 s, temă luminoasă/întunecată, adaptat pentru telefon, **19 teste** care trec, **CI cu GitHub Actions** (lint + teste + build la fiecare push), salvarea setărilor cere **cheia API** a serverului. Urmează: deploy pe AWS.
+> **Online:** **[posture-dashboard-sage.vercel.app](https://posture-dashboard-sage.vercel.app)** (Vercel, se republică singur la fiecare push), cu datele de la [posture-api din AWS](https://posture-vali.duckdns.org/swagger-ui.html).
+>
+> **Stadiu:** Zilele 0–13 ✅ — statistici de azi, grafic pe 7 zile (doar CSS), sesiuni cu detalii la click, formularul de setări, reîmprospătare la 10 s, temă luminoasă/întunecată, adaptat pentru telefon, **19 teste** care trec, **CI cu GitHub Actions** (lint + teste + build la fiecare push), salvarea setărilor cere **cheia API** a serverului. Urmează: deploy pe AWS.
 
 Explicația fiecărui fișier, pe înțelesul unui începător: **[COD_EXPLICAT.md](COD_EXPLICAT.md)**.
 
@@ -125,7 +127,7 @@ Fiecare zi = o bucată mică, scrisă pas cu pas, testată în browser, apoi com
 | **10** | 17 teste (Vitest + React Testing Library); `npm run build` | teste pentru funcții și componente, **mock-uri** pentru server | ✅ |
 | **11** | **CI** cu GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)): `npm ci`, lint, teste, build; folderul `dist/` salvat ca artefact; insigna „CI passing” | ce e CI, YAML, `npm ci` vs `npm install`, cache npm | ✅ |
 | **12** | câmpul **Cheie API** în formularul de setări (`type="password"`, păstrată în `localStorage` după o salvare reușită); mesaj clar la `401`; 2 teste noi (19) | headere proprii în `fetch`, de ce un secret nu poate sta în codul React, `localStorage`, inițializare leneșă în `useState(() => ...)` | ✅ |
-| *urmează* | **13**: deploy pe AWS (S3 + CloudFront), automat din GitHub Actions | hosting static, CDN, cloud | ⬜ |
+| **13** | **online pe Vercel**: conectat la GitHub (deploy automat la fiecare push pe `main`), `VITE_API_URL=https://posture-vali.duckdns.org`; pe server `CORS_ORIGIN` = adresa Vercel | hosting static, variabile de build, CORS între domenii, mixed content (de ce și API-ul trebuie pe HTTPS) | ✅ |
 
 ---
 
