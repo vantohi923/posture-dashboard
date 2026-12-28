@@ -10,6 +10,8 @@ Arată **cât ai stat drept sau cocoșat** azi și în ultima săptămână, lis
 >
 > **Stadiu:** Zilele 0–13 ✅ — statistici de azi, grafic pe 7 zile (doar CSS), sesiuni cu detalii la click, formularul de setări, reîmprospătare la 10 s, temă luminoasă/întunecată, adaptat pentru telefon, **19 teste** care trec, **CI cu GitHub Actions** (lint + teste + build la fiecare push), salvarea setărilor cere **cheia API** a serverului. Urmează: deploy pe AWS.
 
+![Dashboard-ul online, cu date reale trimise de aplicația ML](docs/dashboard.png)
+
 Explicația fiecărui fișier, pe înțelesul unui începător: **[COD_EXPLICAT.md](COD_EXPLICAT.md)**.
 
 ---
